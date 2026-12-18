@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Wajib supaya tampilan menyesuaikan layar smartphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Chart Pertamaku</title>
+  <style>
+    body { font-family: sans-serif; background: #FEF2F2; padding: 20px; margin: 0; }
+    h1 { color: #7F1D1D; text-align: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card h3 { margin-top: 0; color: #374151; }
+    .pie-wrap { max-width: 360px; margin: 0 auto; }
+
+    /* Responsive: di layar kecil (HP) chart ditumpuk jadi 1 kolom */
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- Chart.js dari CDN — tidak perlu install apa pun! -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Dashboard Penjualan Kopi Kenken</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Penjualan Bulanan (Bar)</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Tren Pengunjung (Line)</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Kategori Produk (Pie)</h3>
+      <div class="pie-wrap"><canvas id="pieChart"></canvas></div>
+    </div>
+  </div>
+
+  <script>
+    // Data (Tugas 1: diganti dengan data sendiri)
+    const bulan      = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const penjualan  = [85, 132, 118, 167, 154, 210];
+    const pengunjung = [640, 910, 870, 1230, 1180, 1520];
+
+    // Di layar HP chart dibuat lebih tinggi supaya tidak gepeng
+    const rasio = window.innerWidth < 768 ? 1.2 : 2;
+
+    // 1. BAR CHART
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: bulan,
+        datasets: [{
+          label: 'Penjualan (juta)',
+          data: penjualan,
+          backgroundColor: '#EF4444'        // Tugas 2: warna diganti
+        }]
+      },
+      options: {
+        responsive: true,
+        aspectRatio: rasio,
+        plugins: {
+          title: { display: true, text: 'Penjualan Jul–Des 2026' }  // Tugas 3
+        }
+      }
+    });
+
+    // 2. LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+      type: 'line',
+      data: {
+        labels: bulan,
+        datasets: [{
+          label: 'Pengunjung',
+          data: pengunjung,
+          borderColor: '#F97316',           // Tugas 2
+          backgroundColor: 'rgba(249, 115, 22, 0.15)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        aspectRatio: rasio,
+        plugins: {
+          title: { display: true, text: 'Jumlah Pengunjung per Bulan' }  // Tugas 3
+        }
+      }
+    });
+
+    // 3. PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Kopi Susu', 'Espresso', 'Non-Kopi', 'Makanan'],
+        datasets: [{
+          data: [42, 18, 25, 15],
+          backgroundColor: ['#EF4444', '#F97316', '#EAB308', '#14B8A6']  // Tugas 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: { display: true, text: 'Komposisi Penjualan per Kategori (%)' }  // Tugas 3
+        }
+      }
+    });
+  </script>
+</body>
+</html>
